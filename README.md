@@ -16,3 +16,7 @@ Strona klubu **Polish Predators** z gry Trophy Hunter, po polsku i po angielsku.
 
 W treści `{{DISCORD}}` zamienia się w link zaproszenia na Discorda (ustawiony w `build.py`), a `{{ROOT}}` w ścieżkę do katalogu głównego.
 Fragmenty oznaczone na stronie jako **do potwierdzenia** / **to confirm** są wywnioskowane i trzeba je sprawdzić.
+
+## Język
+
+Polskie strony same przenoszą gościa na wersję angielską, jeśli w ustawieniach przeglądarki nie ma polskiego. Wybór z przełącznika PL/EN jest zapamiętywany (localStorage), a link `?lang=pl` zawsze wymusza polski.

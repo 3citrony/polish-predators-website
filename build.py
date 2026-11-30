@@ -40,6 +40,22 @@ LANGS = {
     },
 }
 
+# Tylko na polskich stronach: jeśli gość nie wybrał języka ręcznie i w jego przeglądarce
+# nie ma polskiego, przenosimy go na wersję angielską. Wybór z przełącznika jest zapamiętywany.
+AUTOLANG = """<script>
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem("pp-lang"); } catch (e) {}
+  if (/[?&]lang=pl/.test(location.search)) return;
+  if (!pref) {
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    pref = langs.some(function (l) { return /^pl/i.test(l); }) ? "pl" : "en";
+  }
+  if (pref === "en") location.replace("en/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
+})();
+</script>
+"""
+
 LAYOUT = """<!doctype html>
 <html lang="{lang}">
 <head>
@@ -54,7 +70,7 @@ LAYOUT = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/css/style.css">
-</head>
+{autolang}</head>
 <body>
 <header class="topbar">
   <div class="wrap">
@@ -105,10 +121,11 @@ def build():
             )
             other_href = cfg["other_prefix"] + page
             if code == "pl":
-                switch = f'<span class="on" aria-current="true">PL</span><a href="{other_href}" hreflang="en" lang="en">EN</a>'
+                switch = f'<span class="on" aria-current="true">PL</span><a href="{other_href}" hreflang="en" lang="en" data-lang="en">EN</a>'
             else:
-                switch = f'<a href="{other_href}" hreflang="pl" lang="pl">PL</a><span class="on" aria-current="true">EN</span>'
+                switch = f'<a href="{other_href}?lang=pl" hreflang="pl" lang="pl" data-lang="pl">PL</a><span class="on" aria-current="true">EN</span>'
             html = LAYOUT.format(
+                autolang=AUTOLANG if code == "pl" else "",
                 lang=code, title=title, desc=cfg["desc"], page=page, other=cfg["other"],
                 other_href=other_href, root=cfg["root"], menu=cfg["menu"], nav=nav,
                 switch_label=cfg["switch_label"], switch=switch, content=content,
