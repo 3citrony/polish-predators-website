@@ -263,3 +263,20 @@ html.embedded .topbar { position: static; }
 .lang a:hover { background: rgba(255,255,255,.06); color: #fff; }
 .lang .on { color: #1a1205; background: linear-gradient(180deg, #ffd27a, var(--gold)); font-weight: 700; }
 footer a { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; }
+
+/* kalkulator */
+.calc { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); margin: 14px 0; }
+.calc label { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; color: var(--metal-light); }
+.calc input[type="text"] {
+  font: 500 1.1rem var(--font-body); color: #fff; background: rgba(0,0,0,.35);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%;
+}
+.calc input[type="text"]:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+.calc-range { grid-column: 1 / -1; }
+.calc-range strong { color: var(--gold); }
+.calc input[type="range"] { width: 100%; accent-color: var(--green); height: 28px; }
+.calc-result { text-align: center; padding: 16px; border: 1px solid var(--gold-dark); border-radius: 10px; background: rgba(227,176,75,.06); }
+.calc-result p { margin: 4px 0; }
+.calc-big { font-family: var(--font-display); text-transform: uppercase; font-size: 2.2rem; line-height: 1.1; color: #fff; }
+.calc-big [data-out="players"] { color: var(--green); }
+.calc-muted { color: var(--muted); font-size: .92rem; }

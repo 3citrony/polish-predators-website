@@ -7,11 +7,11 @@
 
 <div class="panel content">
   <h2>Ekran wyścigu krok po kroku</h2>
-  <p>Numery na zrzucie odpowiadają opisom w legendzie. Elementy oznaczone <span class="tbc">do potwierdzenia</span> trzeba jeszcze sprawdzić w grze.</p>
+  <p>Numery na zrzucie odpowiadają opisom w legendzie.</p>
   <div class="shot-layout">
     <figure class="shot" style="margin:0">
       <img src="{{ROOT}}assets/img/race.png" alt="Zrzut ekranu wyścigu klubów w Trophy Hunter z numerami opisanymi w legendzie" width="455" height="987">
-      <span class="pin" style="left:60%;top:12%">1</span>
+      <span class="pin" style="left:17%;top:2.6%">1</span>
       <span class="pin" style="left:24%;top:14%">2</span>
       <span class="pin" style="left:20%;top:26%">3</span>
       <span class="pin" style="left:25%;top:50%">4</span>
@@ -29,9 +29,9 @@
       <li><span class="num">2</span><div><strong>Final reward:</strong> główna nagroda za dojechanie na metę.</div></li>
       <li><span class="num">3</span><div><strong>Flaga w szachownicę:</strong> meta na mapie trasy.</div></li>
       <li><span class="num">4</span><div><strong>Mapa trasy:</strong> linia po lewej to cała trasa do pokonania. Na zielono jest odcinek już pokonany, białe kropki to pokonane <strong>checkpointy</strong>, a czerwona kropka to następny checkpoint do zdobycia. Herby przy trasie pokazują, gdzie są kluby. Jeśli kilka klubów ma ten sam herb, kolejność odczytasz z cyfry przy samochodzie na górnym pasku. Za każdy checkpoint klub dostaje małą nagrodę, a zniszczony pojazd wraca do ostatniego checkpointu, nie na start.</div></li>
-      <li><span class="num">5</span><div><strong>Beczki:</strong> start wyścigu. <span class="tbc">do potwierdzenia</span></div></li>
-      <li><span class="num">6</span><div><strong>Best player:</strong> gracz, który dał klubowi najwięcej punktów. <span class="tbc">do potwierdzenia</span></div></li>
-      <li><span class="num">7</span><div><strong>Open race shop:</strong> sklep wyścigu z nagrodami za wyścig. <span class="tbc">do potwierdzenia</span></div></li>
+      <li><span class="num">5</span><div><strong>Beczki:</strong> start wyścigu.</div></li>
+      <li><span class="num">6</span><div><strong>Best player:</strong> gracz, który dał klubowi najwięcej punktów.</div></li>
+      <li><span class="num">7</span><div><strong>Open race shop:</strong> sklep wyścigu z nagrodami za wyścig.</div></li>
       <li><span class="num">8</span><div><strong>Liczba pod pojazdem na torze</strong> (np. 425.21K) to <strong>wytrzymałość pojazdu</strong>. Ataki ją zmniejszają, a gdy spadnie do zera, pojazd jest zniszczony i wraca do ostatniego checkpointu. <strong>Flaga w szachownicę przy pojeździe</strong> oznacza, że klub ukończył wyścig i nie można go już atakować.</div></li>
       <li><span class="num">9</span><div><strong>Który pojazd jest nasz?</strong> Odczytasz to z górnego paska: nazwa klubu i samochód pod nią. Na torze i na mapie nasz pojazd wygląda tak samo.</div></li>
       <li><span class="num">10</span><div><strong>Action points:</strong> ile akcji jeszcze masz. Jedna akcja to jedno polowanie na jednej z 4 aren wyścigu. Masz tyle akcji, ile z tych aren masz odblokowanych (od 1 do 4).</div></li>
@@ -62,6 +62,24 @@
     </table>
   </div>
   <p class="note">Liczone dla 85 tys. za pełną rundę. Liczba punktów potrzebna do mety jest inna w każdym wyścigu.</p>
+</div>
+
+<div class="panel content" id="kalkulator">
+  <h2>Kalkulator: ilu graczy potrzeba do zestrzelenia pojazdu</h2>
+  <p>Wpisz dane pojazdu z górnego paska i spod auta na torze, a potem ustaw suwakiem, ile średnio wystrzela jeden gracz za wszystkie areny.</p>
+  <form class="calc" data-calc onsubmit="return false">
+    <label>Punkty klubu (mln)<input type="text" inputmode="decimal" name="current" value="5.23"></label>
+    <label>Następny checkpoint (mln)<input type="text" inputmode="decimal" name="next" value="6.07"></label>
+    <label>Wytrzymałość pojazdu (tys.)<input type="text" inputmode="decimal" name="hp" value="425.21"></label>
+    <label class="calc-range">Jeden gracz za wszystkie areny: <strong><span data-out="per">80</span> tys.</strong>
+      <input type="range" name="per" min="65" max="95" step="1" value="80"></label>
+  </form>
+  <div class="calc-result" aria-live="polite">
+    <p class="calc-big"><span data-out="players">10,5</span> <span data-out="word">osoby</span></p>
+    <p data-out="detail"></p>
+    <p class="calc-muted" data-out="hp"></p>
+  </div>
+  <p class="note">Przykład ze zrzutu: klub na 3. miejscu ma 5.23M / 6.07M i 425,21 tys. wytrzymałości. Wynik jest przybliżony i zaokrąglony w górę do połówek.</p>
 </div>
 
 <div class="panel content">
@@ -115,3 +133,5 @@
   <a class="btn btn-metal" href="zasady-wyscigu.html">← Zasady wyścigu</a>
   <a class="btn btn-race" href="tutorial.html">Tutorial →</a>
 </div>
+
+<script src="{{ROOT}}assets/js/calc.js"></script>
