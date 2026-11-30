@@ -9,6 +9,8 @@ import re
 
 ROOT = pathlib.Path(__file__).parent
 DISCORD = "https://discord.gg/uZEfC5mZMQ"
+DISCORD_TH = "https://discord.gg/qnKT7fbnw"      # oficjalny Discord Trophy Hunter
+DISCORD_CODES = "https://discord.gg/jFYhMrJUd"   # kanał daily codes (kody na dzienną skrzynkę)
 PAGES = ["index.html", "zasady-klubu.html", "zasady-wyscigu.html", "wyscig-faq.html", "tutorial.html"]
 
 LANGS = {
@@ -24,6 +26,8 @@ LANGS = {
         "desc": "Polish Predators – polski klub w grze Trophy Hunter. Dołącz do watahy!",
         "footer": "Klub fanów gry Trophy Hunter. Strona nie jest powiązana z Ten Square Games.",
         "discord": "Discord klubu",
+        "th": "Oficjalny Discord Trophy Hunter",
+        "codes": "Kody na dzienną skrzynkę",
     },
     "en": {
         "out": ROOT / "en",
@@ -37,6 +41,8 @@ LANGS = {
         "desc": "Polish Predators – a Polish club in Trophy Hunter. Join the pack!",
         "footer": "A fan club of the game Trophy Hunter. This site is not affiliated with Ten Square Games.",
         "discord": "Club Discord",
+        "th": "Official Trophy Hunter Discord",
+        "codes": "Daily chest codes",
     },
 }
 
@@ -90,7 +96,7 @@ LAYOUT = """<!doctype html>
 
 <footer>
   <div class="wrap">
-    <p><a href="{discord_url}" target="_blank" rel="noopener">{discord}</a></p>
+    <p class="footer-links"><a href="{discord_url}" target="_blank" rel="noopener">{discord}</a> · <a href="{th_url}" target="_blank" rel="noopener">{th}</a> · <a href="{codes_url}" target="_blank" rel="noopener">{codes}</a></p>
     <p>© <span id="year">2026</span> Polish Predators · {footer}</p>
   </div>
 </footer>
@@ -115,7 +121,8 @@ def build():
             content = text[m.end():] if m else text
             if page != "index.html":
                 title += cfg["suffix"]
-            content = content.replace("{{ROOT}}", cfg["root"]).replace("{{DISCORD}}", DISCORD).rstrip()
+            content = (content.replace("{{ROOT}}", cfg["root"]).replace("{{DISCORD_TH}}", DISCORD_TH)
+                       .replace("{{DISCORD_CODES}}", DISCORD_CODES).replace("{{DISCORD}}", DISCORD).rstrip())
             nav = "\n".join(
                 f'      <a href="{p}">{label}</a>' for p, label in zip(PAGES, cfg["nav"])
             )
@@ -129,7 +136,8 @@ def build():
                 lang=code, title=title, desc=cfg["desc"], page=page, other=cfg["other"],
                 other_href=other_href, root=cfg["root"], menu=cfg["menu"], nav=nav,
                 switch_label=cfg["switch_label"], switch=switch, content=content,
-                discord_url=DISCORD, discord=cfg["discord"], footer=cfg["footer"],
+                discord_url=DISCORD, discord=cfg["discord"], th_url=DISCORD_TH, th=cfg["th"],
+                codes_url=DISCORD_CODES, codes=cfg["codes"], footer=cfg["footer"],
             )
             out = cfg["out"] / page
             out.write_text(html, encoding="utf-8", newline="\n")
