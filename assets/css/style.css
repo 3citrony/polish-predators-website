@@ -280,3 +280,41 @@ footer a { font-family: var(--font-display); text-transform: uppercase; letter-s
 .calc-big { font-family: var(--font-display); text-transform: uppercase; font-size: 2.2rem; line-height: 1.1; color: #fff; }
 .calc-big [data-out="players"] { color: var(--green); }
 .calc-muted { color: var(--muted); font-size: .92rem; }
+
+html[lang="en"] .steps > li::before { content: "Step " counter(step); }
+
+/* ---------- tutorial ---------- */
+.tut-toc { text-align: center; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: .9rem; line-height: 2; margin: 0 0 18px; }
+.tut-toc a { text-decoration: none; padding: 2px 4px; }
+.panel[id] { scroll-margin-top: 80px; }
+.shot figcaption, .tut-gallery figcaption, .tut-pair figcaption { font-size: .88rem; color: var(--muted); padding: 8px 10px; background: rgba(0,0,0,.35); }
+.tut-ladder { display: grid; gap: 4px; margin: 14px 0 18px; }
+.tut-lrow { display: grid; grid-template-columns: 82px minmax(0,1fr) 52px; gap: 10px; align-items: center; font-size: .92rem; }
+.tut-lrow b { text-align: right; color: #fff; }
+.tut-lrow:first-child span, .tut-lrow:first-child b { color: var(--gold); font-weight: 700; }
+.tut-bar { height: 18px; border-radius: 4px; background: rgba(0,0,0,.35); overflow: hidden; }
+.tut-bar i { display: block; height: 100%; border-radius: 4px; }
+.tut-gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.tut-gallery figure { flex: 0 0 min(78%, 280px); scroll-snap-align: start; margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; }
+.tut-gallery:focus-visible { outline: 2px solid var(--gold); }
+.tut-gnav { display: flex; gap: 10px; margin: 8px 0 16px; }
+.tut-gnav .btn { font-size: .85rem; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+.tut-tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); margin: 12px 0; }
+.tut-tile { background: rgba(0,0,0,.18); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 8px; padding: 12px 14px; }
+.tut-tile h3 { margin: 0 0 6px !important; color: #fff !important; font-size: 1.05rem; }
+.tut-tile p { margin: 0; font-size: .95rem; }
+.tut-free { border-top-color: var(--green); }
+.tut-free small { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .05em; color: var(--gold); font-size: .78rem; }
+.tut-pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); margin-top: 16px; align-items: start; }
+.tut-num td:not(:first-child), .tut-num th:not(:first-child) { text-align: right; }
+.tut-num tr.tut-best td { background: rgba(92,191,42,.14); }
+.tut-cmp { display: grid; gap: 8px; margin: 12px 0 18px; max-width: 620px; }
+.tut-cmp div { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 10px; align-items: center; font-size: .92rem; }
+.tut-cmp i { display: block; height: 24px; border-radius: 4px; color: #111; font: 700 .85rem/24px var(--font-body); font-style: normal; padding-left: 8px; }
+.tut-small { font-size: .88rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .tut-cmp div { grid-template-columns: 120px minmax(0,1fr); }
+  .tut-lrow { grid-template-columns: 70px minmax(0,1fr) 46px; }
+  table.tut-num { font-size: .82rem; }
+  .tut-num th, .tut-num td { padding: 6px 5px; }
+}

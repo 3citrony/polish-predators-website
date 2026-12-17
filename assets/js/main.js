@@ -20,6 +20,16 @@
       if (h.indexOf("en/") !== 0 && h.indexOf("../") !== 0) a.setAttribute("href", h + "?lang=pl");
     });
   }
+  // galerie zdjęć (tutorial): przyciski i strzałki przewijają o jedno zdjęcie
+  function slide(g, d) { var f = g.firstElementChild; if (f) g.scrollBy({ left: d * (f.offsetWidth + 14), behavior: "smooth" }); }
+  document.querySelectorAll("[data-g]").forEach(function (b) {
+    b.addEventListener("click", function () { var g = document.getElementById(b.getAttribute("data-g")); if (g) slide(g, +b.getAttribute("data-d")); });
+  });
+  document.querySelectorAll(".tut-gallery").forEach(function (g) {
+    g.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); slide(g, e.key === "ArrowRight" ? 1 : -1); }
+    });
+  });
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
