@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tools/pobierz_kody.py, .github/workflows/kody.yml]
 
 permissions:
   contents: write
