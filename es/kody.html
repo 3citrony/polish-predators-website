@@ -36,30 +36,41 @@
 <div class="page-head">
   <p class="eyebrow">Polish Predators</p>
   <h1>Códigos</h1>
-  <p class="lead">Los códigos de Discord en un solo lugar. Toca, copia y pégalos en el juego.</p>
+  <p class="lead">Los códigos de nuestro Discord. Toca <strong>Abrir enlace</strong> en un teléfono con el juego instalado o copia el código.</p>
 </div>
 
-<div class="panel content">
-  <h2>Últimos códigos</h2>
-  <div id="codes" aria-live="polite" data-copy="Copiar" data-copied="Copiado" data-open="Abrir enlace" data-new="Nuevo" data-empty="Ahora mismo no hay códigos aquí. Mira en Discord." data-error="No se pudieron cargar los códigos. Mira en Discord o actualiza la página.">
-    <p>Cargando códigos…</p>
-  </div>
-  <noscript><p>La lista de códigos necesita JavaScript activado.</p></noscript>
-  <p class="codes-info">La lista se actualiza sola varias veces por hora. Cada día a las 16:00, hora de Polonia, aparece un código nuevo para el cofre diario.</p>
+<div id="codes" aria-live="polite"
+     data-daily="Código diario"
+     data-daily-info="Cada día a las 16:00, hora de Polonia, aparece un código nuevo para el cofre diario. Dura más o menos un día."
+     data-weekly="Semanal: oro y bala"
+     data-weekly-info="El código del acertijo de la semana."
+     data-active="Otros códigos activos"
+     data-other="Últimos en el canal"
+     data-older="Códigos anteriores (pueden haber caducado)"
+     data-expired="puede haber caducado"
+     data-new="Nuevo"
+     data-open="Abrir enlace"
+     data-copy="Copiar"
+     data-copied="Copiado"
+     data-empty="Ahora mismo no hay códigos aquí. Mira en Discord."
+     data-error="No se pudieron cargar los códigos. Mira en Discord o actualiza la página.">
+  <div class="panel content"><p>Cargando códigos…</p></div>
+</div>
+<noscript><p>La lista de códigos necesita JavaScript activado.</p></noscript>
+
+<div class="panel content codes-help">
+  <h2>¿El enlace no funciona?</h2>
+  <ol>
+    <li>Copia el código con el botón <strong>Copiar</strong>.</li>
+    <li>En el juego, abre la <strong>Tienda</strong> y baja hasta <strong>Gift Code</strong>.</li>
+    <li>Pega el código y recoge tu recompensa.</li>
+  </ol>
+  <p>Si el juego no acepta el código, es probable que haya caducado o que ya lo hayas usado en tu cuenta.</p>
+  <p class="note">¿Tienes un código nuevo? Publica el enlace o solo el código en el hilo correspondiente del canal <strong>codes</strong> de Discord y aparecerá aquí en unos quince minutos.</p>
   <div class="actions" style="justify-content:flex-start">
     <a class="btn btn-metal" href="https://discord.gg/uZEfC5mZMQ" target="_blank" rel="noopener">Discord del club</a>
     <a class="btn btn-metal" href="https://discord.gg/jFYhMrJUd" target="_blank" rel="noopener">Daily codes oficiales</a>
   </div>
-</div>
-
-<div class="panel content">
-  <h2>Cómo usar un código</h2>
-  <ol>
-    <li>Toca <strong>Copiar</strong> junto al código.</li>
-    <li>En el juego, abre la <strong>Tienda</strong> y baja hasta <strong>Gift Code</strong>.</li>
-    <li>Pega el código y recoge tu recompensa.</li>
-  </ol>
-  <p class="note">¿El código no funciona? Puede haber caducado o ya lo usaste en tu cuenta. Los de más de 14 días desaparecen de la lista.</p>
 </div>
 <script src="../assets/js/kody.js" defer></script>
 </main>

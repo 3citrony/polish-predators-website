@@ -2,9 +2,10 @@
 import datetime as dt
 import unittest
 
-from pobierz_kody import extract, find_codes, find_links
+from pobierz_kody import build_groups, find_codes, find_typed_codes, parse_channel_id, pick_threads
 
 NOW = dt.datetime(2026, 12, 22, 15, tzinfo=dt.timezone.utc)
+LINK = "https://trophyhunter.tensquaregames.com/?deep_link_command_type=GiftCode&deep_link_gift_code="
 
 
 def msg(content="", day=22, **extra):
@@ -12,39 +13,58 @@ def msg(content="", day=22, **extra):
             "author": {"username": "TajnyNick99"}, **extra}
 
 
+def thread(id, name, archived=False):
+    return {"id": str(id), "name": name, "thread_metadata": {"archived": archived}}
+
+
 class Codes(unittest.TestCase):
     def test_codes(self):
-        for text, want in {
-            "WORKERS": ["WORKERS"],
-            "Nowy kod: w6c32hw2y3 łapcie": ["w6c32hw2y3"],
-            "dzisiejszy kod to CHOPPER2, działa": ["CHOPPER2"],
-            "kod: Reward": ["Reward"],
-            "`cosmic`": ["cosmic"],
-            "**OUTLAW**\nTROPHY": ["OUTLAW", "TROPHY"],
-        }.items():
-            self.assertEqual(find_codes(text), want, text)
+        self.assertEqual(find_codes(f"Mid-week hunt! 🎒\n\n🔗 {LINK}21bry6dj10\n\n⏳ 24h only."), ["21bry6dj10"])
+        self.assertEqual(find_codes(f"<{LINK}skulls> i [klik]({LINK}wallet)."), ["skulls", "wallet"])
+        self.assertEqual(find_codes("https://trophyhunter.onelink.me/stAY/dailysocial?deep_link_command_type=GiftCode"
+                                    "&deep_link_gift_code=throne"), ["throne"])
 
     def test_not_codes(self):
-        for text in ("dzięki, u mnie działa", "DZIĘKI WIELKIE KOLEGO", "NOWY KOD", "dzięki Krzys1987 za kod",
-                     "<@123456789012> super :gift1:", "daje 250zlota o 16h00", "2026", "https://evil.example/FREE99",
-                     "@Myśliwy77 hej", "SKRZYNKĘ"):
+        q = "?deep_link_gift_code=abc123"
+        for text in ("dzięki Krzys1987", "THRONE", "https://evil.example/" + q, "https://[bad" + q,
+                     "https://trophyhunter.tensquaregames.com.evil.io/" + q,
+                     "https://trophyhunter.tensquaregames.com@evil.io/" + q,
+                     LINK + "%3Cscript%3E", LINK, "https://www.mrguider.org/codes/trophy-hunter-codes/"):
             self.assertEqual(find_codes(text), [], text)
 
-    def test_links(self):
-        self.assertEqual(find_links("https://store.tensquaregames.com/x?code=A1."),
-                         ["https://store.tensquaregames.com/x?code=A1"])
-        for bad in ("http://store.tensquaregames.com", "https://tensquaregames.com.evil.io", "https://eviltensquaregames.com",
-                    "https://tensquaregames.com@evil.io", "https://discord.gg/abc", "https://[bad", "javascript:alert(1)"):
-            self.assertEqual(find_links(bad), [], bad)
+    def test_typed(self):
+        for text, want in {"THRONE": ["THRONE"], "`w6c32hw2y3`": ["w6c32hw2y3"], "**CHOPPER2**!": ["CHOPPER2"],
+                           "dzisiaj w6c32hw2y3 łapcie": ["w6c32hw2y3"], "Kod: Reward": ["Reward"],
+                           "nowe:\nCOSMIC\nOUTLAW": ["COSMIC", "OUTLAW"], "sparkle": []}.items():
+            self.assertEqual(find_typed_codes(text, False), want, text)
+        self.assertEqual(find_typed_codes("sparkle", True), ["sparkle"])
+        for text in ("dzięki", "Dzieki!", "SUPER", "2026", "dzięki Krzys1987 za kod", "@Krzys1987", "<@123456789012>",
+                     "daje 250zlota o 16h00", "Aha myślałem że to dzienny", "https://evil.example/ABC123", "działa"):
+            self.assertEqual(find_typed_codes(text, True), [], text)
 
-    def test_extract(self):
-        got = extract([
-            msg("WORKERS"), msg("WORKERS", day=21), msg("STAREKODY1", day=1), msg("WITAJ", type=7),
-            msg(message_snapshots=[{"message": {"content": "COSMIC"}}], day=20),
-        ], NOW)
-        self.assertEqual([e["code"] for e in got], ["WORKERS", "COSMIC"])
-        self.assertIn("12-21", got[0]["date"])
+    def test_link_and_typed_same_code(self):
+        got = build_groups([("daily", "x", [msg(LINK + "throne", 20), msg("THRONE", 21)])], [], NOW)
+        self.assertEqual([e["code"] for e in got[0]["entries"]], ["throne"])
+
+    def test_threads(self):
+        got = pick_threads([thread(1, "active codes", True), thread(5, "Active codes"), thread(3, "Codzienne kody", True),
+                            thread(4, "Cotygodniowe na złoto i pocisk"), thread(6, "Halloween"), thread(2, "Stare", True)])
+        self.assertEqual([(k, t["id"]) for k, t in got], [("daily", "3"), ("weekly", "4"), ("active", "5"), (None, "6")])
+
+    def test_groups(self):
+        got = build_groups(
+            [("daily", "Codzienne kody", [msg(LINK + "aaa1", 20), msg(LINK + "aaa2", 21), msg("dzięki")]),
+             ("weekly", "x", []), (None, "Halloween", [msg(LINK + "AAA1"), msg(LINK + "boo")])],
+            [msg(LINK + "stary", 1), msg("", 21, message_snapshots=[{"message": {"content": LINK + "nowy"}}]),
+             msg(LINK + "system", type=18)], NOW)
+        self.assertEqual([(g.get("kind"), g.get("name"), [e["code"] for e in g["entries"]]) for g in got],
+                         [("daily", None, ["aaa2", "aaa1"]), (None, "Halloween", ["boo"]), ("other", None, ["nowy"])])
         self.assertNotIn("TajnyNick99", str(got))
+
+    def test_channel_id(self):
+        a, b, c = "151533334459279378", "151642064842601682", "151642064842601699"
+        for value in (b, f"{a}/{b}", f"https://discord.com/channels/{a}/{b}", f"https://discord.com/channels/{a}/{b}/{c}"):
+            self.assertEqual(parse_channel_id(value), b)
 
 
 if __name__ == "__main__":

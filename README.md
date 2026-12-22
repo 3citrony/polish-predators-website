@@ -23,11 +23,12 @@ Po każdej zmianie zasad dopisz na górze `_src/<język>/zmiany.html` panel z da
 
 ### Kody z Discorda
 
-`.github/workflows/kody.yml` co 15 minut uruchamia `tools/pobierz_kody.py`: bot czyta kanał z kodami i zapisuje same kody (bez nicków i treści wpisów) do `kody.json` na gałęzi `kody-dane`. Strona `kody.html` czyta ten plik przez `assets/js/kody.js`, więc nowe kody nie wymagają przebudowy strony. Usunięcie wpisu na Discordzie usuwa kod ze strony.
+`.github/workflows/kody.yml` co 15 minut uruchamia `tools/pobierz_kody.py`: bot czyta kanał z kodami i jego wątki i zapisuje same kody z datami do `kody.json` na gałęzi `kody-dane`. Strona `kody.html` czyta ten plik przez `assets/js/kody.js`, więc nowe kody nie wymagają przebudowy strony. Usunięcie wpisu na Discordzie usuwa kod ze strony.
 
-Ustawienia repozytorium (Settings → Secrets and variables → Actions): sekret `DISCORD_BOT_TOKEN` i zmienna `DISCORD_CHANNEL_ID`. Dopóki nie ma zmiennej, zadanie się nie uruchamia. Tokena nigdy nie wpisuj do plików.
-
-Dozwolone domeny linków są w `ALLOWED_DOMAINS` w `tools/pobierz_kody.py` i w `assets/js/kody.js`. Test: `python tools/test_kody.py`.
+- Kod pochodzi z linku do gry (`deep_link_gift_code=`) albo z tekstu, gdy ktoś wpisał sam kod; link na stronie budujemy wtedy z kodu. Nicki, treść wpisów i inne linki są pomijane. Słowa mylone z kodami dopisz do `NOT_CODES`.
+- Sekcje odpowiadają wątkom. Rodzaj (codzienne, cotygodniowe, aktywne) rozpoznajemy po nazwie wątku (`KINDS`) i bierzemy najnowszy wątek danego rodzaju. Inny aktywny wątek z kodami dostaje sekcję pod własną nazwą.
+- Ustawienia repozytorium (Settings → Secrets and variables → Actions): sekret `DISCORD_BOT_TOKEN` i zmienna `DISCORD_CHANNEL_ID`. Tokena nigdy nie wpisuj do plików. Bot musi mieć włączone Message Content Intent.
+- Test: `python tools/test_kody.py`.
 
 ## Język
 
