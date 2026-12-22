@@ -32,3 +32,4 @@ if T and C.isdigit():
 else:
     out["channel_id_is_number"] = C.isdigit()
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False)
+# 2
