@@ -1,0 +1,22 @@
+name: Odczyt jednorazowy
+on:
+  push:
+    branches: [odczyt-tymczasowy]
+permissions:
+  contents: write
+jobs:
+  odczyt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CHANNEL_ID: ${{ vars.DISCORD_CHANNEL_ID }}
+        run: python3 odczyt.py "$RUNNER_TEMP/o.json"
+      - run: |
+          openssl cms -encrypt -aes256 -binary -outform DER -in "$RUNNER_TEMP/o.json" -out wynik.der c.pem
+          git switch --orphan odczyt-wynik
+          git add wynik.der
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm wynik
+          git push --force origin odczyt-wynik
