@@ -1,6 +1,9 @@
-import json, os, sys, time, urllib.request, urllib.error
+import re, json, os, sys, time, urllib.request, urllib.error
 T, C = os.environ.get("DISCORD_BOT_TOKEN", "").strip(), os.environ.get("DISCORD_CHANNEL_ID", "").strip()
-out = {"token_set": bool(T), "channel_set": bool(C), "errors": []}
+RAW = C
+_m = re.search(r"channels/\d+/(\d+)", C) or re.search(r"(\d{15,})\D*$", C)
+C = _m.group(1) if _m else C
+out = {"raw_channel": RAW, "token_set": bool(T), "channel_set": bool(C), "errors": []}
 def get(path):
     for _ in range(4):
         try:
