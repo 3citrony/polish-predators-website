@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co nowego – Polish Predators</title>
+<meta name="description" content="Polish Predators – polski klub w grze Trophy Hunter. Dołącz do watahy!">
+<link rel="alternate" hreflang="pl" href="zmiany.html">
+<link rel="alternate" hreflang="en" href="en/zmiany.html">
+<link rel="alternate" hreflang="es" href="es/zmiany.html">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem("pp-lang"); } catch (e) {}
+  if (/[?&]lang=pl/.test(location.search)) return;
+  if (!pref) {
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    if (langs.some(function (l) { return /^pl/i.test(l); })) pref = "pl";
+    else pref = (langs.map(function (l) { return l.slice(0, 2).toLowerCase(); })
+      .filter(function (l) { return l === "es" || l === "en"; })[0]) || "en";
+  }
+  if (pref === "en" || pref === "es") location.replace(pref + "/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Polish Predators</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="index.html">Start</a>
+      <a href="zasady-klubu.html">Zasady klubu</a>
+      <a href="zasady-wyscigu.html">Zasady wyścigu</a>
+      <a href="wyscig-faq.html">Wyścig FAQ</a>
+      <a href="tutorial.html">Tutorial</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Język">
+      <span class="on" aria-current="true">PL</span><a href="en/zmiany.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="es/zmiany.html" hreflang="es" lang="es" data-lang="es">ES</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <p class="eyebrow">Polish Predators</p>
+  <h1>Co nowego</h1>
+  <p class="lead">Najnowsze zmiany w zasadach klubu i na stronie, od najświeższych.</p>
+</div>
+
+<div class="panel content">
+  <h2>22 grudnia 2026</h2>
+  <ul>
+    <li><strong>Klub jest zamknięty.</strong> Członkostwo zgłasza się w opcjach klubu, a zgłoszenia rozpatrują Senior Hunterzy bez gwarancji przyjęcia. Osoby wydalone mają utrudniony powrót. <a href="zasady-klubu.html#przyjecia">Przyjęcia do klubu</a></li>
+    <li><strong>Awans na wniosek gracza.</strong> Każdy może zasugerować awans innego gracza. Bilans głosów +5 oznacza awans, a dowódca może zaakceptować propozycję bez głosowania. <a href="zasady-klubu.html#rangi">Rangi</a></li>
+    <li><strong>Top 3 global w wyścigu</strong> daje +2 w kierunku awansu.</li>
+    <li><strong>Przywitanie na czacie</strong> to teraz pierwsza zasada watahy.</li>
+    <li><strong>Discord:</strong> dopisaliśmy, jak po dołączeniu nadać sobie rolę. <a href="index.html#dolacz">Jak dołączyć</a></li>
+    <li><strong>Strona po hiszpańsku</strong>, z zaproszeniem dla graczy z innych stref czasowych.</li>
+  </ul>
+</div>
+
+<div class="panel content">
+  <h2>21 grudnia 2026</h2>
+  <ul>
+    <li><strong>Poprawione godziny rund wyścigu.</strong> Wszystkie są o godzinę późniejsze niż wcześniej na stronie, pierwsza startuje w piątek o 19:00. <a href="zasady-wyscigu.html#rundy">Rundy</a></li>
+  </ul>
+</div>
+
+<div class="panel content">
+  <h2>17 grudnia 2026</h2>
+  <ul>
+    <li><strong>Nowy tutorial:</strong> ligi, areny, skrzynie, sklep i plan dnia. <a href="tutorial.html">Tutorial</a></li>
+  </ul>
+</div>
+
+<div class="panel content">
+  <h2>30 listopada 2026</h2>
+  <ul>
+    <li><strong>Start strony klubu:</strong> zasady, Wyścig FAQ i kalkulator, po polsku i angielsku.</li>
+  </ul>
+</div>
+
+<div class="pager">
+  <a class="btn btn-metal" href="index.html">← Start</a>
+  <a class="btn btn-race" href="zasady-klubu.html">Zasady klubu →</a>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-links"><a href="zmiany.html">Co nowego</a> · <a href="https://discord.gg/uZEfC5mZMQ" target="_blank" rel="noopener">Discord klubu</a> · <a href="https://discord.gg/qnKT7fbnw" target="_blank" rel="noopener">Oficjalny Discord Trophy Hunter</a> · <a href="https://discord.gg/jFYhMrJUd" target="_blank" rel="noopener">Kody na dzienną skrzynkę</a></p>
+    <p>© <span id="year">2026</span> Polish Predators · Klub fanów gry Trophy Hunter. Strona nie jest powiązana z Ten Square Games.</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
