@@ -4,8 +4,9 @@ Uruchamia go .github/workflows/kody.yml. Potrzebuje zmiennych środowiskowych
 DISCORD_BOT_TOKEN i DISCORD_CHANNEL_ID (sam identyfikator, "serwer/kanał" albo link do kanału).
     python tools/pobierz_kody.py kody.json
 
-Kodem jest tylko to, co stoi w linku do gry po deep_link_gift_code=. Strona jest publiczna,
-więc z wpisu bierzemy wyłącznie kod i datę. Nicki, treść i inne linki nie trafiają do pliku.
+Kod bierzemy z linku do gry (deep_link_gift_code=) albo z tekstu, jeśli ktoś wpisał sam kod.
+Strona jest publiczna, więc z wpisu zostaje wyłącznie kod i data. Nicki, treść i inne linki
+nie trafiają do pliku.
 """
 import datetime as dt
 import json
@@ -26,6 +27,31 @@ POSTS = (0, 19)  # zwykłe wiadomości i odpowiedzi
 
 URL = re.compile(r"https://[^\s<>()\[\]\"'`|*]+", re.I)
 CODE = re.compile(r"[A-Za-z0-9_-]{3,32}")
+LABELLED = re.compile(r"\b(?:kod|code|c[oó]digo)\s*[:=]\s*([A-Za-z0-9]{4,32})(?!\w)", re.I)
+# Jednowyrazowe odpowiedzi, które nie są kodami (bez polskich znaków, bo słowa z nimi i tak odpadają).
+NOT_CODES = set("""kod kody nowy nowe super dzieki dziekuje dziekuja dzis dzisiaj jutro wczoraj dziala dzialaja niedziala
+spoko okej okay brawo ekstra swietnie hejka czesc witam siema wygasl nieaktualne nieaktualny dobre dobra fajnie
+code codes thanks thank thankyou works working expired nice cool great hello today daily weekly active
+gracias codigo bueno genial hola funciona everyone here test""".split())
+
+
+def find_typed_codes(text, any_word):
+    """Kody wpisane bez linku: sam kod w linii, "kod: XYZ" albo losowy ciąg typu w6c32hw2y3.
+    any_word: przyjmij też zwykłe słowo małymi literami (w wątkach z kodami bywa np. "sparkle")."""
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"<[^>\n]*>|:\w+:|@\S+|[*`|~]", " ", text)  # wzmianki, emoji, formatowanie
+    codes = []
+    for line in text.splitlines():
+        words = line.split()
+        if len(words) == 1 and re.fullmatch(r"[A-Za-z0-9]{4,32}[.!]?", words[0]):
+            word = words[0].rstrip(".!")
+            if not word.isdigit() and (any_word or word.isupper() or any(c.isdigit() for c in word)):
+                codes.append(word)
+            continue
+        codes += LABELLED.findall(line)
+        codes += [w for w in re.findall(r"(?<!\w)[a-z0-9]{8,32}(?!\w)", line)
+                  if len(re.findall(r"\d+", w)) > 1 and re.search(r"[a-z]", w)]
+    return [c for c in codes if c.lower() not in NOT_CODES and not c.isdigit()]
 
 
 def find_codes(text):
@@ -44,14 +70,15 @@ def find_codes(text):
     return codes
 
 
-def entries_from(messages, seen):
+def entries_from(messages, seen, any_word=False):
     """Kody od najnowszego. Powtórzony kod zostaje z datą pierwszego wpisu i w pierwszej sekcji."""
     entries = []
     for msg in sorted(messages, key=lambda m: m["timestamp"]):
         if msg.get("type", 0) not in POSTS:
             continue
         texts = [msg.get("content")] + [s.get("message", {}).get("content") for s in msg.get("message_snapshots", [])]
-        for code in find_codes("\n".join(t or "" for t in texts)):
+        text = "\n".join(t or "" for t in texts)
+        for code in find_codes(text) + find_typed_codes(text, any_word):
             if code.lower() not in seen:
                 seen.add(code.lower())
                 entries.append({"code": code, "date": msg["timestamp"]})
@@ -76,7 +103,7 @@ def build_groups(threads, channel_messages, now):
     seen, groups = set(), []
     recent = [m for m in channel_messages if now - dt.datetime.fromisoformat(m["timestamp"]) <= CHANNEL_MAX_AGE]
     for kind, name, messages in [*threads, ("other", "", recent)]:
-        entries = entries_from(messages, seen)
+        entries = entries_from(messages, seen, any_word=kind in dict(KINDS))
         if entries:
             groups.append({"kind": kind, "entries": entries} if kind else {"name": name, "entries": entries})
     return groups
