@@ -1,7 +1,7 @@
 """Składa strony z fragmentów w _src/<język>/ we wspólny układ (nagłówek, menu, przełącznik języka, stopka).
 
 Uruchom po każdej zmianie w _src/:   python build.py
-Polski trafia do katalogu głównego, angielski do en/.
+Polski trafia do katalogu głównego, angielski do en/, hiszpański do es/.
 W treści można używać {{ROOT}} (ścieżka do katalogu głównego) i {{DISCORD}} (link zaproszenia).
 """
 import pathlib
@@ -17,8 +17,6 @@ LANGS = {
     "pl": {
         "out": ROOT,
         "root": "",
-        "other": "en",
-        "other_prefix": "en/",
         "nav": ["Start", "Zasady klubu", "Zasady wyścigu", "Wyścig FAQ", "Tutorial"],
         "menu": "Menu",
         "switch_label": "Język",
@@ -32,8 +30,6 @@ LANGS = {
     "en": {
         "out": ROOT / "en",
         "root": "../",
-        "other": "pl",
-        "other_prefix": "../",
         "nav": ["Home", "Club rules", "Race rules", "Race FAQ", "Tutorial"],
         "menu": "Menu",
         "switch_label": "Language",
@@ -44,10 +40,24 @@ LANGS = {
         "th": "Official Trophy Hunter Discord",
         "codes": "Daily chest codes",
     },
+    "es": {
+        "out": ROOT / "es",
+        "root": "../",
+        "nav": ["Inicio", "Reglas del club", "Reglas de la carrera", "FAQ de la carrera", "Tutorial"],
+        "menu": "Menú",
+        "switch_label": "Idioma",
+        "suffix": " – Polish Predators",
+        "desc": "Polish Predators: un club polaco de Trophy Hunter abierto a jugadores de todas las zonas horarias. ¡Únete a la manada!",
+        "footer": "Club de fans del juego Trophy Hunter. Este sitio no está afiliado a Ten Square Games.",
+        "discord": "Discord del club",
+        "th": "Discord oficial de Trophy Hunter",
+        "codes": "Códigos del cofre diario",
+    },
 }
 
 # Tylko na polskich stronach: jeśli gość nie wybrał języka ręcznie i w jego przeglądarce
-# nie ma polskiego, przenosimy go na wersję angielską. Wybór z przełącznika jest zapamiętywany.
+# nie ma polskiego, przenosimy go na wersję hiszpańską albo angielską (zależnie od tego,
+# który z tych języków ma wyżej na liście; domyślnie angielska). Wybór z przełącznika jest zapamiętywany.
 AUTOLANG = """<script>
 (function () {
   var pref = null;
@@ -55,9 +65,11 @@ AUTOLANG = """<script>
   if (/[?&]lang=pl/.test(location.search)) return;
   if (!pref) {
     var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-    pref = langs.some(function (l) { return /^pl/i.test(l); }) ? "pl" : "en";
+    if (langs.some(function (l) { return /^pl/i.test(l); })) pref = "pl";
+    else pref = (langs.map(function (l) { return l.slice(0, 2).toLowerCase(); })
+      .filter(function (l) { return l === "es" || l === "en"; })[0]) || "en";
   }
-  if (pref === "en") location.replace("en/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
+  if (pref === "en" || pref === "es") location.replace(pref + "/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
 })();
 </script>
 """
@@ -69,8 +81,7 @@ LAYOUT = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="alternate" hreflang="{lang}" href="{page}">
-<link rel="alternate" hreflang="{other}" href="{other_href}">
+{alternates}
 <link rel="icon" href="{root}assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -126,15 +137,17 @@ def build():
             nav = "\n".join(
                 f'      <a href="{p}">{label}</a>' for p, label in zip(PAGES, cfg["nav"])
             )
-            other_href = cfg["other_prefix"] + page
-            if code == "pl":
-                switch = f'<span class="on" aria-current="true">PL</span><a href="{other_href}" hreflang="en" lang="en" data-lang="en">EN</a>'
-            else:
-                switch = f'<a href="{other_href}?lang=pl" hreflang="pl" lang="pl" data-lang="pl">PL</a><span class="on" aria-current="true">EN</span>'
+            hrefs = {c: page if c == code else cfg["root"] + ("" if c == "pl" else f"{c}/") + page for c in LANGS}
+            alternates = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{h}">' for c, h in hrefs.items())
+            switch = "".join(
+                f'<span class="on" aria-current="true">{c.upper()}</span>' if c == code
+                else f'<a href="{h}{"?lang=pl" if c == "pl" else ""}" hreflang="{c}" lang="{c}" data-lang="{c}">{c.upper()}</a>'
+                for c, h in hrefs.items()
+            )
             html = LAYOUT.format(
                 autolang=AUTOLANG if code == "pl" else "",
-                lang=code, title=title, desc=cfg["desc"], page=page, other=cfg["other"],
-                other_href=other_href, root=cfg["root"], menu=cfg["menu"], nav=nav,
+                lang=code, title=title, desc=cfg["desc"], alternates=alternates,
+                root=cfg["root"], menu=cfg["menu"], nav=nav,
                 switch_label=cfg["switch_label"], switch=switch, content=content,
                 discord_url=DISCORD, discord=cfg["discord"], th_url=DISCORD_TH, th=cfg["th"],
                 codes_url=DISCORD_CODES, codes=cfg["codes"], footer=cfg["footer"],

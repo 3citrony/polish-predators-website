@@ -7,6 +7,7 @@
 <meta name="description" content="Polish Predators – polski klub w grze Trophy Hunter. Dołącz do watahy!">
 <link rel="alternate" hreflang="pl" href="zasady-klubu.html">
 <link rel="alternate" hreflang="en" href="en/zasady-klubu.html">
+<link rel="alternate" hreflang="es" href="es/zasady-klubu.html">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +20,11 @@
   if (/[?&]lang=pl/.test(location.search)) return;
   if (!pref) {
     var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-    pref = langs.some(function (l) { return /^pl/i.test(l); }) ? "pl" : "en";
+    if (langs.some(function (l) { return /^pl/i.test(l); })) pref = "pl";
+    else pref = (langs.map(function (l) { return l.slice(0, 2).toLowerCase(); })
+      .filter(function (l) { return l === "es" || l === "en"; })[0]) || "en";
   }
-  if (pref === "en") location.replace("en/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
+  if (pref === "en" || pref === "es") location.replace(pref + "/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
 })();
 </script>
 </head>
@@ -37,7 +40,7 @@
       <a href="tutorial.html">Tutorial</a>
     </nav>
     <div class="lang" role="group" aria-label="Język">
-      <span class="on" aria-current="true">PL</span><a href="en/zasady-klubu.html" hreflang="en" lang="en" data-lang="en">EN</a>
+      <span class="on" aria-current="true">PL</span><a href="en/zasady-klubu.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="es/zasady-klubu.html" hreflang="es" lang="es" data-lang="es">ES</a>
     </div>
   </div>
 </header>
@@ -52,11 +55,20 @@
 <div class="panel content">
   <h2>Wataha</h2>
   <ol class="rules">
+    <li><strong>Przywitaj się na czacie.</strong> Osoby, które się nie przywitają, wylatują najpóźniej następnego dnia.</li>
     <li><strong>Wszyscy są równi.</strong> Ranga to tylko odznaczenie i przywilej, nie władza.</li>
     <li><strong>Każde zdanie i każdy głos liczy się tak samo.</strong></li>
     <li><strong>Odnosimy się do siebie z kulturą.</strong> Tylko zdrowa rywalizacja w klubie.</li>
-    <li><strong>Przywitaj się na czacie.</strong> Osoby, które się nie przywitają, wylatują najpóźniej następnego dnia.</li>
     <li><strong>Udział w czacie jest mile widziany</strong>, żeby było wiadomo, że jest kontakt między graczami. Jeśli masz uwagi, podziel się nimi na czacie.</li>
+  </ol>
+</div>
+
+<div class="panel content" id="przyjecia">
+  <h2>Przyjęcia do klubu</h2>
+  <ol class="rules">
+    <li><strong>Klub jest zamknięty.</strong> Żeby dołączyć, zgłoś swoje członkostwo w opcjach klubu w grze.</li>
+    <li><strong>Zgłoszenia rozpatrują Senior Hunterzy z klubu.</strong> Wysłanie zgłoszenia nie gwarantuje przyjęcia.</li>
+    <li><strong>Powrót po wydaleniu jest utrudniony.</strong> Jeśli wylecisz z klubu, nie licz na szybkie ponowne przyjęcie.</li>
   </ol>
 </div>
 
@@ -73,7 +85,9 @@
 <div class="panel content">
   <h2>Rangi</h2>
   <ol class="rules">
-    <li><strong>Awans:</strong> rangę można podnieść za bycie w <strong>top 10 klubu w wyścigu co najmniej 5 razy</strong>.</li>
+    <li><strong>Awans za wyścigi:</strong> rangę można podnieść za bycie w <strong>top 10 klubu w wyścigu co najmniej 5 razy</strong>.</li>
+    <li><strong>Awans za top 3 global:</strong> miejsce w globalnym top 3 podczas wyścigu (nie tylko w klubowej drabince) daje <strong>+2 w kierunku awansu</strong>, czyli liczy się jak dwa miejsca w top 10 klubu.</li>
+    <li><strong>Awans na wniosek gracza:</strong> każdy może zasugerować dowódcy awans innego gracza, podając powód lub zasługę. Propozycję poddajemy pod głosowanie na ogólnym czacie w grze lub na <a href="https://discord.gg/uZEfC5mZMQ" target="_blank" rel="noopener">Discordzie</a>. Każdy może zagłosować na tak (+1) lub na nie (−1), a wstrzymanie się od głosu to 0. <strong>Bilans +5 oznacza awans.</strong> Dowódca może też zaakceptować propozycję bez głosowania.</li>
     <li><strong>Ochrona:</strong> gracza z podniesioną rangą nie można wyrzucić.</li>
     <li><strong>Utrata rangi:</strong> gracz może stracić rangę za niezgłoszoną wcześniej nieobecność w wyścigu.</li>
     <li><strong>Bezpiecznik:</strong> nie można stracić rangi i zostać wyrzuconym w tym samym tygodniu. Jeśli taka sytuacja się zdarzy, <strong>wszyscy tracą rangi</strong>.</li>
@@ -84,7 +98,7 @@
 <div class="panel content">
   <h2>Zmiana zasad</h2>
   <p>Zasady nie są wykute w kamieniu. Propozycje nowych zasad wpisujcie na czacie lub na <a href="https://discord.gg/uZEfC5mZMQ" target="_blank" rel="noopener">Discordzie</a>, a decyzję podejmujemy wspólnie. Każdy głos liczy się tak samo.</p>
-  <p class="note">Sposób głosowania (np. większość głosów, ile dni na dyskusję) <span class="tbc">do ustalenia</span></p>
+  <p class="note">Sposób głosowania nad zmianą zasad (np. większość głosów, ile dni na dyskusję) <span class="tbc">do ustalenia</span></p>
 </div>
 
 <div class="pager">

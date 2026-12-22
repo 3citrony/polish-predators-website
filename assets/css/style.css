@@ -282,6 +282,7 @@ footer a { font-family: var(--font-display); text-transform: uppercase; letter-s
 .calc-muted { color: var(--muted); font-size: .92rem; }
 
 html[lang="en"] .steps > li::before { content: "Step " counter(step); }
+html[lang="es"] .steps > li::before { content: "Paso " counter(step); }
 
 /* ---------- tutorial ---------- */
 .tut-toc { text-align: center; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: .9rem; line-height: 2; margin: 0 0 18px; }

@@ -17,7 +17,7 @@
   if (/[?&]lang=pl/.test(location.search)) {
     document.querySelectorAll('a[href$=".html"]').forEach(function (a) {
       var h = a.getAttribute("href");
-      if (h.indexOf("en/") !== 0 && h.indexOf("../") !== 0) a.setAttribute("href", h + "?lang=pl");
+      if (h.indexOf("en/") !== 0 && h.indexOf("es/") !== 0 && h.indexOf("../") !== 0) a.setAttribute("href", h + "?lang=pl");
     });
   }
   // galerie zdjęć (tutorial): przyciski i strzałki przewijają o jedno zdjęcie
