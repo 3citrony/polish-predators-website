@@ -21,6 +21,14 @@ Fragmenty oznaczone na stronie jako **do potwierdzenia** / **to confirm** są wy
 
 Po każdej zmianie zasad dopisz na górze `_src/<język>/zmiany.html` panel z datą i listą zmian. Data „Ostatnia zmiana” na stronie głównej i w zasadach klubu bierze się z pierwszego nagłówka tego pliku.
 
+### Kody z Discorda
+
+`.github/workflows/kody.yml` co 15 minut uruchamia `tools/pobierz_kody.py`: bot czyta kanał z kodami i zapisuje same kody (bez nicków i treści wpisów) do `kody.json` na gałęzi `kody-dane`. Strona `kody.html` czyta ten plik przez `assets/js/kody.js`, więc nowe kody nie wymagają przebudowy strony. Usunięcie wpisu na Discordzie usuwa kod ze strony.
+
+Ustawienia repozytorium (Settings → Secrets and variables → Actions): sekret `DISCORD_BOT_TOKEN` i zmienna `DISCORD_CHANNEL_ID`. Dopóki nie ma zmiennej, zadanie się nie uruchamia. Tokena nigdy nie wpisuj do plików.
+
+Dozwolone domeny linków są w `ALLOWED_DOMAINS` w `tools/pobierz_kody.py` i w `assets/js/kody.js`. Test: `python tools/test_kody.py`.
+
 ## Język
 
 Polskie strony same przenoszą gościa na wersję hiszpańską lub angielską, jeśli w ustawieniach przeglądarki nie ma polskiego. Wybór z przełącznika PL/EN/ES jest zapamiętywany (localStorage), a link `?lang=pl` zawsze wymusza polski.
