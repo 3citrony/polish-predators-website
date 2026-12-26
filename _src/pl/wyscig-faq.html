@@ -72,13 +72,14 @@
     <label>Następny checkpoint (mln)<input type="text" inputmode="decimal" name="next" value="6.07"></label>
     <label>Wytrzymałość pojazdu (tys.)<input type="text" inputmode="decimal" name="hp" value="425.21"></label>
     <label class="calc-range">Jeden gracz za wszystkie areny: <strong><span data-out="per">80</span> tys.</strong>
-      <input type="range" name="per" min="65" max="95" step="1" value="80"></label>
+      <input type="range" name="per" min="50" max="110" step="0.5" value="80"></label>
   </form>
   <div class="calc-result" aria-live="polite">
-    <p class="calc-big"><span data-out="players">10,5</span> <span data-out="word">osoby</span></p>
+    <p class="calc-big"><span data-out="players">5,5</span> <span data-out="word">osoby</span></p>
     <p data-out="detail"></p>
     <p class="calc-muted" data-out="hp"></p>
   </div>
+  <p class="note ok">Masz screena? <a href="analiza.html">Analiza wyścigu</a> odczyta liczby za Ciebie i policzy to dla wszystkich czterech klubów.</p>
   <p class="note">Przykład ze zrzutu: klub na 3. miejscu ma 5.23M / 6.07M i 425,21 tys. wytrzymałości. Wynik jest przybliżony i zaokrąglony w górę do połówek.</p>
 </div>
 

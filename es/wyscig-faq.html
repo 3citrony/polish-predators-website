@@ -23,6 +23,7 @@
       <a href="zasady-klubu.html">Reglas del club</a>
       <a href="zasady-wyscigu.html">Reglas de la carrera</a>
       <a href="wyscig-faq.html">FAQ de la carrera</a>
+      <a href="analiza.html">Análisis</a>
       <a href="tutorial.html">Tutorial</a>
       <a href="kody.html">Códigos</a>
     </nav>
@@ -106,13 +107,14 @@
     <label>Siguiente checkpoint (M)<input type="text" inputmode="decimal" name="next" value="6.07"></label>
     <label>Resistencia del vehículo (k)<input type="text" inputmode="decimal" name="hp" value="425.21"></label>
     <label class="calc-range">Un jugador en todas las arenas: <strong><span data-out="per">80</span>k</strong>
-      <input type="range" name="per" min="65" max="95" step="1" value="80"></label>
+      <input type="range" name="per" min="50" max="110" step="0.5" value="80"></label>
   </form>
   <div class="calc-result" aria-live="polite">
-    <p class="calc-big"><span data-out="players">10.5</span> <span data-out="word">jugadores</span></p>
+    <p class="calc-big"><span data-out="players">5.5</span> <span data-out="word">jugadores</span></p>
     <p data-out="detail"></p>
     <p class="calc-muted" data-out="hp"></p>
   </div>
+  <p class="note ok">¿Tienes una captura? El <a href="analiza.html">Análisis de la carrera</a> lee los números por ti y hace el cálculo para los cuatro clubes.</p>
   <p class="note">Ejemplo de la captura: el club en 3.er lugar tiene 5.23M / 6.07M y 425.21k de resistencia. El resultado es aproximado y se redondea hacia arriba a la media unidad.</p>
 </div>
 

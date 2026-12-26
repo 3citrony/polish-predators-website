@@ -1,5 +1,5 @@
 // Kalkulator: ilu graczy potrzeba, żeby zestrzelić pojazd.
-// Wzór: (następny checkpoint − punkty klubu) / punkty jednego gracza, zaokrąglone w górę do połówek.
+// Wzór: wytrzymałość pojazdu / punkty jednego gracza, zaokrąglone w górę do połówek.
 (function () {
   var form = document.querySelector("[data-calc]");
   if (!form) return;
@@ -28,36 +28,28 @@
   function update() {
     var cur = num(form.current.value), next = num(form.next.value);
     var hp = num(form.hp.value), per = num(form.per.value);
-    out("per").textContent = per;
-    var gapK = (next - cur) * 1000; // w tysiącach
-    if (!isFinite(gapK) || gapK <= 0) {
-      out("players").textContent = "–";
-      out("word").textContent = "";
-      out("detail").textContent = pl
-        ? "Wpisz punkty klubu mniejsze od punktów następnego checkpointu."
-        : es ? "Escribe unos puntos del club menores que los del siguiente checkpoint."
-        : "Enter club points lower than the next checkpoint points.";
-      out("hp").textContent = "";
-      return;
-    }
-    var players = halfUp(gapK / per);
-    out("players").textContent = fmt(players, 1);
-    out("word").textContent = word(players);
-    out("detail").textContent = pl
-      ? "Do checkpointu brakuje " + fmt(gapK / 1000, 2) + " mln punktów: " + fmt(gapK, 0) + " tys. ÷ " + per + " tys. na gracza."
-      : es ? "Faltan " + fmt(gapK / 1000, 2) + "M de puntos para el checkpoint: " + fmt(gapK, 0) + "k ÷ " + per + "k por jugador."
-      : fmt(gapK / 1000, 2) + "M points short of the checkpoint: " + fmt(gapK, 0) + "k ÷ " + per + "k per player.";
-    if (isFinite(hp) && hp > 0) {
-      var hpPlayers = halfUp(hp / per);
-      out("hp").textContent = pl
-        ? "Dla porównania, sama wytrzymałość (" + fmt(hp, 2) + " tys.) to ok. " + fmt(hpPlayers, 1) + " " + word(hpPlayers) + "."
-        : es ? "Para comparar, solo la resistencia (" + fmt(hp, 2) + "k) equivale a unos " + fmt(hpPlayers, 1) + " " + word(hpPlayers) + "."
-        : "For comparison, the durability alone (" + fmt(hp, 2) + "k) is about " + fmt(hpPlayers, 1) + " " + word(hpPlayers) + ".";
-    } else {
-      out("hp").textContent = "";
-    }
+    var ok = isFinite(hp) && hp > 0;
+    out("per").textContent = fmt(per, 1);
+    // do zestrzelenia: wytrzymałość / punkty jednego gracza
+    var players = halfUp(hp / per);
+    out("players").textContent = ok ? fmt(players, 1) : "–";
+    out("word").textContent = ok ? word(players) : "";
+    out("detail").textContent = !ok
+      ? (pl ? "Wpisz wytrzymałość pojazdu, czyli liczbę pod autem." : es ? "Escribe la resistencia del vehículo, el número bajo el auto." : "Enter the vehicle's durability, the number under the car.")
+      : pl ? "Tyle trzeba do zestrzelenia: " + fmt(hp, 2) + " tys. wytrzymałości ÷ " + fmt(per, 1) + " tys. na gracza."
+      : es ? "Hacen falta para derribarlo: " + fmt(hp, 2) + "k de resistencia ÷ " + fmt(per, 1) + "k por jugador."
+      : "Needed to shoot it down: " + fmt(hp, 2) + "k durability ÷ " + fmt(per, 1) + "k per player.";
+    // dla porównania: ilu graczy dzieli ten klub od następnego checkpointu
+    var gapK = (next - cur) * 1000, n = halfUp(gapK / per);
+    out("hp").textContent = !(gapK > 0) ? ""
+      : pl ? "Do checkpointu temu klubowi brakuje " + fmt(gapK, 0) + " tys. punktów, czyli " + fmt(n, 1) + " " + word(n) + "."
+      : es ? "A ese club le faltan " + fmt(gapK, 0) + "k puntos para el checkpoint, es decir, " + fmt(n, 1) + " " + word(n) + "."
+      : "That club is " + fmt(gapK, 0) + "k points short of the checkpoint, which is " + fmt(n, 1) + " " + word(n) + ".";
   }
 
+  // wspólne ustawienie z analizą wyścigu (race.js)
+  try { var saved = +localStorage.getItem("pp-per"); if (saved >= 50 && saved <= 110) form.per.value = saved; } catch (e) {}
+  form.per.addEventListener("input", function () { try { localStorage.setItem("pp-per", form.per.value); } catch (e) {} });
   form.addEventListener("input", update);
   update();
 })();

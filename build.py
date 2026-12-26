@@ -12,14 +12,14 @@ ROOT = pathlib.Path(__file__).parent
 DISCORD = "https://discord.gg/uZEfC5mZMQ"
 DISCORD_TH = "https://discord.gg/qnKT7fbnw"      # oficjalny Discord Trophy Hunter
 DISCORD_CODES = "https://discord.gg/jFYhMrJUd"   # kanał daily codes (kody na dzienną skrzynkę)
-PAGES = ["index.html", "zasady-klubu.html", "zasady-wyscigu.html", "wyscig-faq.html", "tutorial.html",
+PAGES = ["index.html", "zasady-klubu.html", "zasady-wyscigu.html", "wyscig-faq.html", "analiza.html", "tutorial.html",
          "kody.html", "zmiany.html"]  # strony ponad listę "nav" nie trafiają do menu
 
 LANGS = {
     "pl": {
         "out": ROOT,
         "root": "",
-        "nav": ["Start", "Zasady klubu", "Zasady wyścigu", "Wyścig FAQ", "Tutorial", "Kody"],
+        "nav": ["Start", "Zasady klubu", "Zasady wyścigu", "Wyścig FAQ", "Analiza", "Tutorial", "Kody"],
         "menu": "Menu",
         "switch_label": "Język",
         "suffix": " – Polish Predators",
@@ -33,7 +33,7 @@ LANGS = {
     "en": {
         "out": ROOT / "en",
         "root": "../",
-        "nav": ["Home", "Club rules", "Race rules", "Race FAQ", "Tutorial", "Codes"],
+        "nav": ["Home", "Club rules", "Race rules", "Race FAQ", "Analysis", "Tutorial", "Codes"],
         "menu": "Menu",
         "switch_label": "Language",
         "suffix": " – Polish Predators",
@@ -47,7 +47,7 @@ LANGS = {
     "es": {
         "out": ROOT / "es",
         "root": "../",
-        "nav": ["Inicio", "Reglas del club", "Reglas de la carrera", "FAQ de la carrera", "Tutorial", "Códigos"],
+        "nav": ["Inicio", "Reglas del club", "Reglas de la carrera", "FAQ de la carrera", "Análisis", "Tutorial", "Códigos"],
         "menu": "Menú",
         "switch_label": "Idioma",
         "suffix": " – Polish Predators",

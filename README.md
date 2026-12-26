@@ -21,6 +21,15 @@ Fragmenty oznaczone na stronie jako **do potwierdzenia** / **to confirm** są wy
 
 Po każdej zmianie zasad dopisz na górze `_src/<język>/zmiany.html` panel z datą i listą zmian. Data „Ostatnia zmiana” na stronie głównej i w zasadach klubu bierze się z pierwszego nagłówka tego pliku.
 
+### Analiza wyścigu ze screena
+
+`analiza.html` czyta zrzut z gry w całości w przeglądarce, obraz nigdzie nie jest wysyłany.
+
+- `assets/js/race-reader.js` – odczyt: `analyzeRace(img)` zwraca punkty, następny checkpoint i wytrzymałość czterech pojazdów, nasz pojazd (trójkąt na aucie, zapasowo herb) i listę niepewnych pól. Cyfry porównuje z wzorcami kroju Barlow Condensed, którego układ odpowiada pismu w grze.
+- `assets/js/race.js` – wyliczenia, widok i teksty PL/EN/ES. `assets/css/race.css` – style.
+- Założenie: checkpointy dzielą trasę na 7 równych części. Zgadza się to we wszystkich sprawdzonych wyścigach i służy też do kontroli odczytu.
+- Test: `node tools/test_race.mjs` (wymaga pakietu `playwright`). Screeny testowe są w `tools/race-screens/`.
+
 ### Kody z Discorda
 
 `.github/workflows/kody.yml` co 10 minut (GitHub bywa spóźniony) uruchamia `tools/pobierz_kody.py`: bot czyta kanał z kodami i jego wątki i zapisuje same kody z datami do `kody.json` na gałęzi `kody-dane`. Strona `kody.html` czyta ten plik przez `assets/js/kody.js`, więc nowe kody nie wymagają przebudowy strony. Usunięcie wpisu na Discordzie usuwa kod ze strony.

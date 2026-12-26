@@ -1,0 +1,68 @@
+<!-- title: Análisis de la carrera -->
+<link rel="stylesheet" href="{{ROOT}}assets/css/race.css">
+<div class="page-head">
+  <p class="eyebrow">Polish Predators</p>
+  <h1>Análisis de la carrera</h1>
+  <p class="lead">Haz una captura durante la carrera, súbela aquí y mira cuántos jugadores hacen falta para llegar, adelantar o derribar a un rival.</p>
+</div>
+
+<div class="ra-upload">
+  <button class="btn btn-race" id="ra-up" type="button">Subir captura</button>
+  <input type="file" id="ra-file" accept="image/*" hidden>
+  <p>También puedes pegarla (Ctrl+V) o arrastrarla. La imagen se queda en tu dispositivo.</p>
+</div>
+<noscript><p class="note warn">El análisis necesita JavaScript.</p></noscript>
+<p class="note warn" id="ra-msg" role="status" hidden></p>
+
+<div class="ra" data-race="{{ROOT}}assets/img/race-sample.jpg" hidden>
+  <div class="ra-hero">
+    <div class="ra-side"><div class="ra-shot" id="ra-shot"></div><p class="ra-cap" id="ra-cap"></p></div>
+    <div>
+      <h2 class="ra-head" id="ra-head"></h2>
+      <p class="ra-lead" id="ra-sub"></p>
+      <div class="ra-track" id="ra-track"></div>
+      <p class="ra-key"><span><b style="background:var(--green)"></b>asegurado por un checkpoint</span><span><b style="background:var(--orange)"></b>se pierde si lo derriban</span><span><b style="background:#a6e84f"></b>ganado en la simulación</span><span id="ra-meta"></span></p>
+    </div>
+  </div>
+
+  <div class="panel ra-sim">
+    <h2>Compruébalo antes de disparar</h2>
+    <div class="ra-simg">
+      <div>
+        <div class="ra-pick" id="ra-pick" role="group" aria-label="Objetivo del ataque"></div>
+        <label class="ra-s">Jugadores atacando<output id="ra-oa"></output><input type="range" id="ra-atk" min="0" max="30" step="1" value="0"></label>
+        <label class="ra-s">Jugadores avanzando<output id="ra-or"></output><input type="range" id="ra-rac" min="0" max="30" step="1" value="0"></label>
+        <label class="ra-s">Un jugador, todas las arenas<output id="ra-op"></output><input type="range" id="ra-per" min="50" max="110" step="0.5" value="80"></label>
+      </div>
+      <div class="ra-res" id="ra-res" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="ra-cards" id="ra-cards"></div>
+
+  <div class="panel ra-rep">
+    <h2>Informe para el chat</h2>
+    <pre id="ra-rep"></pre>
+    <button class="btn btn-metal" id="ra-copy" type="button">Copiar el informe</button>
+  </div>
+</div>
+
+<div class="panel content" style="margin-top:18px">
+  <h2>Cómo lo calculamos</h2>
+  <ul>
+    <li><strong>Para derribarlo:</strong> la resistencia del vehículo (el número bajo el auto) dividida entre los puntos de un jugador, redondeada hacia arriba a medios.</li>
+    <li><strong>Al checkpoint y a la meta:</strong> los puntos que faltan divididos entre los puntos de un jugador.</li>
+    <li><strong>¿Cuánto suma un jugador?</strong> Depende de las arenas sorteadas, por ejemplo 70k o 90k por las cuatro. Ajusta el control para tu carrera y el sitio lo recuerda.</li>
+    <li><strong>¿Cuánto pierde un vehículo derribado?</strong> Vuelve al último checkpoint. La ruta tiene siete tramos iguales, así que conocemos cada checkpoint.</li>
+    <li><strong>Nuestro vehículo</strong> se reconoce por el triángulo sobre el auto o, si no se ve, por el escudo.</li>
+  </ul>
+  <p class="note">Funciona mejor una captura completa, sin recortar, directa del teléfono. Si algún número está mal, corrígelo en la tarjeta del club. <strong>La decisión de atacar siempre es del comandante</strong>, mira las <a href="zasady-wyscigu.html">Reglas de la carrera</a>.</p>
+</div>
+
+<div class="pager">
+  <a class="btn btn-metal" href="wyscig-faq.html">← FAQ de la carrera</a>
+  <a class="btn btn-race" href="tutorial.html">Tutorial →</a>
+</div>
+
+<script src="{{ROOT}}assets/js/race-reader.js"></script>
+<script src="{{ROOT}}assets/js/race.js"></script>

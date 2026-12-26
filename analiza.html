@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analiza wyścigu – Polish Predators</title>
+<meta name="description" content="Polish Predators – polski klub w grze Trophy Hunter. Dołącz do watahy!">
+<link rel="alternate" hreflang="pl" href="analiza.html">
+<link rel="alternate" hreflang="en" href="en/analiza.html">
+<link rel="alternate" hreflang="es" href="es/analiza.html">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+(function () {
+  var pref = null;
+  try { pref = localStorage.getItem("pp-lang"); } catch (e) {}
+  if (/[?&]lang=pl/.test(location.search)) return;
+  if (!pref) {
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    if (langs.some(function (l) { return /^pl/i.test(l); })) pref = "pl";
+    else pref = (langs.map(function (l) { return l.slice(0, 2).toLowerCase(); })
+      .filter(function (l) { return l === "es" || l === "en"; })[0]) || "en";
+  }
+  if (pref === "en" || pref === "es") location.replace(pref + "/" + (location.pathname.split("/").pop() || "index.html") + location.hash);
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Polish Predators</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="index.html">Start</a>
+      <a href="zasady-klubu.html">Zasady klubu</a>
+      <a href="zasady-wyscigu.html">Zasady wyścigu</a>
+      <a href="wyscig-faq.html">Wyścig FAQ</a>
+      <a href="analiza.html">Analiza</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="kody.html">Kody</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Język">
+      <span class="on" aria-current="true">PL</span><a href="en/analiza.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="es/analiza.html" hreflang="es" lang="es" data-lang="es">ES</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<link rel="stylesheet" href="assets/css/race.css">
+<div class="page-head">
+  <p class="eyebrow">Polish Predators</p>
+  <h1>Analiza wyścigu</h1>
+  <p class="lead">Zrób screena w wyścigu, wrzuć go tutaj i zobacz, ilu graczy potrzeba, żeby dojechać, wyprzedzić albo zestrzelić rywala.</p>
+</div>
+
+<div class="ra-upload">
+  <button class="btn btn-race" id="ra-up" type="button">Wrzuć screena</button>
+  <input type="file" id="ra-file" accept="image/*" hidden>
+  <p>Możesz też wkleić go (Ctrl+V) albo przeciągnąć. Obraz zostaje na Twoim urządzeniu.</p>
+</div>
+<noscript><p class="note warn">Analiza wymaga włączonego JavaScriptu.</p></noscript>
+<p class="note warn" id="ra-msg" role="status" hidden></p>
+
+<div class="ra" data-race="assets/img/race-sample.jpg" hidden>
+  <div class="ra-hero">
+    <div class="ra-side"><div class="ra-shot" id="ra-shot"></div><p class="ra-cap" id="ra-cap"></p></div>
+    <div>
+      <h2 class="ra-head" id="ra-head"></h2>
+      <p class="ra-lead" id="ra-sub"></p>
+      <div class="ra-track" id="ra-track"></div>
+      <p class="ra-key"><span><b style="background:var(--green)"></b>zabezpieczone checkpointem</span><span><b style="background:var(--orange)"></b>przepadnie po zestrzeleniu</span><span><b style="background:#a6e84f"></b>zysk w symulacji</span><span id="ra-meta"></span></p>
+    </div>
+  </div>
+
+  <div class="panel ra-sim">
+    <h2>Sprawdź, zanim klub odda strzały</h2>
+    <div class="ra-simg">
+      <div>
+        <div class="ra-pick" id="ra-pick" role="group" aria-label="Cel ataku"></div>
+        <label class="ra-s">Graczy na ataku<output id="ra-oa"></output><input type="range" id="ra-atk" min="0" max="30" step="1" value="0"></label>
+        <label class="ra-s">Graczy na wyścigu<output id="ra-or"></output><input type="range" id="ra-rac" min="0" max="30" step="1" value="0"></label>
+        <label class="ra-s">Jeden gracz za wszystkie areny<output id="ra-op"></output><input type="range" id="ra-per" min="50" max="110" step="0.5" value="80"></label>
+      </div>
+      <div class="ra-res" id="ra-res" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="ra-cards" id="ra-cards"></div>
+
+  <div class="panel ra-rep">
+    <h2>Meldunek na czat</h2>
+    <pre id="ra-rep"></pre>
+    <button class="btn btn-metal" id="ra-copy" type="button">Kopiuj meldunek</button>
+  </div>
+</div>
+
+<div class="panel content" style="margin-top:18px">
+  <h2>Jak to liczymy</h2>
+  <ul>
+    <li><strong>Do zestrzelenia:</strong> wytrzymałość pojazdu (liczba pod autem) podzielona przez punkty jednego gracza, w górę do połówek.</li>
+    <li><strong>Do checkpointu i do mety:</strong> brakujące punkty podzielone przez punkty jednego gracza.</li>
+    <li><strong>Ile da jeden gracz?</strong> To zależy od wylosowanych aren, na przykład 70 albo 90 tys. za wszystkie cztery. Ustaw suwak pod swój wyścig, strona go zapamięta.</li>
+    <li><strong>Ile straci zestrzelony?</strong> Wraca do ostatniego checkpointu. Trasa ma siedem równych odcinków, dlatego znamy każdy checkpoint.</li>
+    <li><strong>Nasz pojazd</strong> poznajemy po trójkącie na aucie, a gdy go nie widać, po herbie.</li>
+  </ul>
+  <p class="note">Najlepiej działa pełny, nieprzycięty zrzut prosto z telefonu. Jeśli jakaś liczba jest zła, popraw ją w karcie klubu. <strong>O ataku zawsze decyduje dowódca</strong>, zobacz <a href="zasady-wyscigu.html">Zasady wyścigu</a>.</p>
+</div>
+
+<div class="pager">
+  <a class="btn btn-metal" href="wyscig-faq.html">← Wyścig FAQ</a>
+  <a class="btn btn-race" href="tutorial.html">Tutorial →</a>
+</div>
+
+<script src="assets/js/race-reader.js"></script>
+<script src="assets/js/race.js"></script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-links"><a href="zmiany.html">Co nowego</a> · <a href="https://discord.gg/uZEfC5mZMQ" target="_blank" rel="noopener">Discord klubu</a> · <a href="https://discord.gg/qnKT7fbnw" target="_blank" rel="noopener">Oficjalny Discord Trophy Hunter</a> · <a href="https://discord.gg/jFYhMrJUd" target="_blank" rel="noopener">Kody na dzienną skrzynkę</a></p>
+    <p>© <span id="year">2026</span> Polish Predators · Klub fanów gry Trophy Hunter. Strona nie jest powiązana z Ten Square Games.</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

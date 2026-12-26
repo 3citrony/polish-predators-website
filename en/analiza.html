@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race analysis – Polish Predators</title>
+<meta name="description" content="Polish Predators – a Polish club in Trophy Hunter. Join the pack!">
+<link rel="alternate" hreflang="pl" href="../analiza.html">
+<link rel="alternate" hreflang="en" href="analiza.html">
+<link rel="alternate" hreflang="es" href="../es/analiza.html">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="../assets/img/logo.png" alt=""><span>Polish Predators</span></a>
+    <nav class="nav" aria-label="Menu">
+      <a href="index.html">Home</a>
+      <a href="zasady-klubu.html">Club rules</a>
+      <a href="zasady-wyscigu.html">Race rules</a>
+      <a href="wyscig-faq.html">Race FAQ</a>
+      <a href="analiza.html">Analysis</a>
+      <a href="tutorial.html">Tutorial</a>
+      <a href="kody.html">Codes</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="../analiza.html?lang=pl" hreflang="pl" lang="pl" data-lang="pl">PL</a><span class="on" aria-current="true">EN</span><a href="../es/analiza.html" hreflang="es" lang="es" data-lang="es">ES</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<link rel="stylesheet" href="../assets/css/race.css">
+<div class="page-head">
+  <p class="eyebrow">Polish Predators</p>
+  <h1>Race analysis</h1>
+  <p class="lead">Take a screenshot during the race, upload it here and see how many players it takes to finish, overtake or shoot down a rival.</p>
+</div>
+
+<div class="ra-upload">
+  <button class="btn btn-race" id="ra-up" type="button">Upload a screenshot</button>
+  <input type="file" id="ra-file" accept="image/*" hidden>
+  <p>You can also paste it (Ctrl+V) or drop it here. The image stays on your device.</p>
+</div>
+<noscript><p class="note warn">The analysis needs JavaScript.</p></noscript>
+<p class="note warn" id="ra-msg" role="status" hidden></p>
+
+<div class="ra" data-race="../assets/img/race-sample.jpg" hidden>
+  <div class="ra-hero">
+    <div class="ra-side"><div class="ra-shot" id="ra-shot"></div><p class="ra-cap" id="ra-cap"></p></div>
+    <div>
+      <h2 class="ra-head" id="ra-head"></h2>
+      <p class="ra-lead" id="ra-sub"></p>
+      <div class="ra-track" id="ra-track"></div>
+      <p class="ra-key"><span><b style="background:var(--green)"></b>secured by a checkpoint</span><span><b style="background:var(--orange)"></b>lost when shot down</span><span><b style="background:#a6e84f"></b>gained in the simulation</span><span id="ra-meta"></span></p>
+    </div>
+  </div>
+
+  <div class="panel ra-sim">
+    <h2>Check before the club shoots</h2>
+    <div class="ra-simg">
+      <div>
+        <div class="ra-pick" id="ra-pick" role="group" aria-label="Attack target"></div>
+        <label class="ra-s">Players attacking<output id="ra-oa"></output><input type="range" id="ra-atk" min="0" max="30" step="1" value="0"></label>
+        <label class="ra-s">Players racing<output id="ra-or"></output><input type="range" id="ra-rac" min="0" max="30" step="1" value="0"></label>
+        <label class="ra-s">One player, all arenas<output id="ra-op"></output><input type="range" id="ra-per" min="50" max="110" step="0.5" value="80"></label>
+      </div>
+      <div class="ra-res" id="ra-res" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="ra-cards" id="ra-cards"></div>
+
+  <div class="panel ra-rep">
+    <h2>Report for the chat</h2>
+    <pre id="ra-rep"></pre>
+    <button class="btn btn-metal" id="ra-copy" type="button">Copy the report</button>
+  </div>
+</div>
+
+<div class="panel content" style="margin-top:18px">
+  <h2>How we calculate it</h2>
+  <ul>
+    <li><strong>To shoot down:</strong> the vehicle's durability (the number under the car) divided by one player's points, rounded up to halves.</li>
+    <li><strong>To the checkpoint and the finish:</strong> the missing points divided by one player's points.</li>
+    <li><strong>How much does one player score?</strong> It depends on the arenas drawn, for example 70k or 90k for all four. Set the slider for your race and the site remembers it.</li>
+    <li><strong>How much does a vehicle lose when shot down?</strong> It goes back to the last checkpoint. The route has seven equal stretches, so we know every checkpoint.</li>
+    <li><strong>Our vehicle</strong> is recognised by the triangle on the car, or by the crest if the triangle isn't visible.</li>
+  </ul>
+  <p class="note">A full, uncropped screenshot straight from the phone works best. If a number is wrong, correct it in the club card. <strong>The commander always decides on attacks</strong>, see the <a href="zasady-wyscigu.html">Race rules</a>.</p>
+</div>
+
+<div class="pager">
+  <a class="btn btn-metal" href="wyscig-faq.html">← Race FAQ</a>
+  <a class="btn btn-race" href="tutorial.html">Tutorial →</a>
+</div>
+
+<script src="../assets/js/race-reader.js"></script>
+<script src="../assets/js/race.js"></script>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-links"><a href="zmiany.html">What's new</a> · <a href="https://discord.gg/uZEfC5mZMQ" target="_blank" rel="noopener">Club Discord</a> · <a href="https://discord.gg/qnKT7fbnw" target="_blank" rel="noopener">Official Trophy Hunter Discord</a> · <a href="https://discord.gg/jFYhMrJUd" target="_blank" rel="noopener">Daily chest codes</a></p>
+    <p>© <span id="year">2026</span> Polish Predators · A fan club of the game Trophy Hunter. This site is not affiliated with Ten Square Games.</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
